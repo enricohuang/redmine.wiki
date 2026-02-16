@@ -129,8 +129,9 @@ Creates a new journal entry (comment) on an issue.
 
 | Parameter     | Type    | Required | Description                       |
 |---------------|---------|----------|-----------------------------------|
-| notes         | string  | Yes      | Comment text                      |
+| notes         | string  | Yes      | Comment text (cannot be blank)    |
 | private_notes | boolean | No       | Mark as private (default: false)  |
+| notify        | boolean | No       | Send email notifications (default: true) |
 
 **Example Request:**
 
@@ -300,6 +301,20 @@ The new endpoint is cleaner and returns the created journal:
 POST /issues/123/journals.json
 {"journal": {"notes": "My comment"}}
 ```
+
+## Unicode and Special Characters
+
+The API fully supports Unicode and properly escapes special characters:
+
+```bash
+curl -X POST \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -d '{"journal": {"notes": "Unicode: 你好世界 cafe"}}' \
+  "https://redmine.example.com/issues/123/journals.json"
+```
+
+HTML special characters are automatically escaped to prevent XSS attacks.
 
 ## See Also
 
