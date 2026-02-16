@@ -11,6 +11,12 @@ Full CRUD REST API for managing webhooks programmatically, enabling CI/CD integr
 - [Webhooks REST API Reference](Webhooks-REST-API) - Complete API documentation
 - [Webhooks Use Cases](Webhooks-Use-Cases) - Integration examples and design rationale
 
+### Journals REST API
+
+Dedicated API endpoints for managing issue comments/journals directly, without requiring issue updates.
+
+- [Journals REST API Reference](Journals-REST-API) - Complete API documentation
+
 ## Fork Information
 
 This repository is forked from the official Redmine project at commit `856a80eca` ("Add test for #43801.").
@@ -18,7 +24,8 @@ This repository is forked from the official Redmine project at commit `856a80eca
 ### Changes from Upstream
 
 1. **Webhooks REST API** - Added full REST API for webhook management (GET/POST/PUT/DELETE)
-2. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
+2. **Journals REST API** - Added dedicated endpoints for comment management (GET/POST/PUT)
+3. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
 
 ## Quick Links
 
