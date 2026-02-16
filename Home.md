@@ -1,2 +1,26 @@
-Welcome to the redmine wiki!
+# Redmine Fork Documentation
 
+This is a fork of [Redmine](https://github.com/redmine/redmine) with additional features and improvements.
+
+## Features
+
+### Webhooks REST API
+
+Full CRUD REST API for managing webhooks programmatically, enabling CI/CD integration and automation workflows.
+
+- [Webhooks REST API Reference](Webhooks-REST-API) - Complete API documentation
+- [Webhooks Use Cases](Webhooks-Use-Cases) - Integration examples and design rationale
+
+## Fork Information
+
+This repository is forked from the official Redmine project at commit `856a80eca` ("Add test for #43801.").
+
+### Changes from Upstream
+
+1. **Webhooks REST API** - Added full REST API for webhook management (GET/POST/PUT/DELETE)
+2. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
+
+## Quick Links
+
+- [Original Redmine Repository](https://github.com/redmine/redmine)
+- [Redmine Official Website](https://www.redmine.org/)
