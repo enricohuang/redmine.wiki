@@ -56,7 +56,19 @@ When Elasticsearch is enabled:
 - **Faster results** - Especially on large databases
 - **Better relevance** - Results ranked by match quality
 - **Highlighted matches** - Search terms highlighted in yellow
-- **Same interface** - No changes to how you search
+- **Advanced Search page** - Dedicated page with more filtering options
+
+### Advanced Search Page
+
+When Elasticsearch is enabled, you'll see an "Advanced Search" link on the standard search page:
+
+![Advanced Search Link](images/search-with-advanced-link.png)
+
+Click it to access the **Advanced Search** page with more powerful options:
+
+![Advanced Search Results](images/advanced-search-results.png)
+
+See **[Advanced Search](User-Guide-Search-Advanced#elasticsearch-advanced-search)** for details on all available options.
 
 ### For Administrators
 

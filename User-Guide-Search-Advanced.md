@@ -131,6 +131,51 @@ See [Finding Issues with Filters](User-Guide-Issue-Filters) for advanced filteri
 
 ---
 
+## Elasticsearch Advanced Search
+
+When Elasticsearch is enabled, a dedicated **Advanced Search** page provides more powerful search options.
+
+### Accessing Advanced Search
+
+Look for the "Advanced Search" link on the standard search page (top-right area):
+
+![Advanced Search Link](images/search-with-advanced-link.png)
+
+### Advanced Search Options
+
+Click "Search Options" to expand all filtering capabilities:
+
+![Advanced Search Options](images/advanced-search-options.png)
+
+| Option | Description |
+|--------|-------------|
+| **Search in** | All fields, Title only, or Content only |
+| **Content types** | Filter by Issues, Wiki pages, News, Messages, Documents, Changesets, Projects |
+| **Date range** | Search within a specific date range |
+| **Sort by** | Relevance, Date (newest/oldest), or Last updated |
+| **Include closed issues** | Include or exclude closed issues |
+| **Projects** | Multi-select to search specific projects (hold Ctrl to select multiple) |
+
+### Faceted Results
+
+The sidebar shows result counts by type and project, allowing quick filtering:
+
+![Advanced Search Results](images/advanced-search-results.png)
+
+Click any facet to filter results to just that type or project.
+
+### When to Use Advanced Search
+
+| Scenario | Recommendation |
+|----------|----------------|
+| Quick keyword search | Use standard search |
+| Need to filter by date | Use Advanced Search |
+| Search titles only | Either works, Advanced has radio buttons |
+| Sort by date | Use Advanced Search |
+| Filter by multiple projects | Use Advanced Search |
+
+---
+
 ## Next Steps
 
 - [Back to Search Guide](User-Guide-Search)
