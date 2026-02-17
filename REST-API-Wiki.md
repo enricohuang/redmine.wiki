@@ -1,0 +1,493 @@
+# Wiki API
+
+Wiki pages provide project documentation. This API allows you to create, read, update, and manage wiki pages including history, rename, and protection features.
+
+## Endpoints Overview
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | /projects/:project_id/wiki/index.json | List all wiki pages |
+| GET | /projects/:project_id/wiki/:title.json | Get wiki page |
+| PUT | /projects/:project_id/wiki/:title.json | Create/Update page |
+| DELETE | /projects/:project_id/wiki/:title.json | Delete page |
+
+**Fork-specific endpoints:**
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | /projects/:project_id/wiki/:title/history.json | Page history |
+| POST | /projects/:project_id/wiki/:title/rename.json | Rename page |
+| POST | /projects/:project_id/wiki/:title/protect.json | Protect/unprotect |
+
+---
+
+## Wiki Page Object
+
+### Fields
+
+| Field | Type | Description | Writable |
+|-------|------|-------------|----------|
+| title | string | Page title | No (use rename) |
+| text | string | Page content (Textile/Markdown) | Yes |
+| version | integer | Current version number | No |
+| author | object | `{id, name}` | No |
+| comments | string | Edit comment | Yes |
+| parent | object | `{title}` parent page | Yes (parent_title) |
+| protected | boolean | Protection status | No (use protect) |
+| created_on | datetime | Creation timestamp | No |
+| updated_on | datetime | Last update timestamp | No |
+
+### Include Options
+
+| Include | Description |
+|---------|-------------|
+| attachments | Include file attachments |
+
+---
+
+## List Wiki Pages
+
+Returns all wiki pages in a project.
+
+### Request
+
+`GET /projects/:project_id/wiki/index.json`
+
+### Query Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| offset | integer | Pagination offset |
+| limit | integer | Results per page |
+
+### Examples
+
+**curl**
+```bash
+curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/index.json"
+```
+
+**Node.js**
+```javascript
+const response = await client.get('/projects/myproject/wiki/index.json');
+console.log(response.data.wiki_pages);
+```
+
+**Python**
+```python
+response = requests.get(
+    f"{base_url}/projects/myproject/wiki/index.json",
+    headers={'X-Redmine-API-Key': api_key}
+)
+print(response.json()['wiki_pages'])
+```
+
+### Response
+
+```json
+{
+  "wiki_pages": [
+    {
+      "title": "Home",
+      "parent": null,
+      "protected": false,
+      "version": 5,
+      "created_on": "2026-02-01T00:00:00Z",
+      "updated_on": "2026-02-15T00:00:00Z"
+    },
+    {
+      "title": "Installation",
+      "parent": {"title": "Home"},
+      "protected": false,
+      "version": 2,
+      "created_on": "2026-02-05T00:00:00Z",
+      "updated_on": "2026-02-10T00:00:00Z"
+    }
+  ],
+  "total_count": 2,
+  "offset": 0,
+  "limit": 25
+}
+```
+
+---
+
+## Get Wiki Page
+
+Returns a wiki page with its content.
+
+### Request
+
+`GET /projects/:project_id/wiki/:title.json`
+
+### Query Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| include | string | Include: attachments |
+| version | integer | Get specific version |
+
+### Examples
+
+**curl**
+```bash
+# Current version
+curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Home.json"
+
+# Specific version
+curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Home.json?version=3"
+
+# With attachments
+curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Home.json?include=attachments"
+```
+
+**Node.js**
+```javascript
+const response = await client.get('/projects/myproject/wiki/Home.json');
+const page = response.data.wiki_page;
+console.log(page.text);
+```
+
+**Python**
+```python
+response = requests.get(
+    f"{base_url}/projects/myproject/wiki/Home.json",
+    headers={'X-Redmine-API-Key': api_key}
+)
+page = response.json()['wiki_page']
+print(page['text'])
+```
+
+### Response
+
+```json
+{
+  "wiki_page": {
+    "title": "Home",
+    "text": "h1. Welcome\n\nThis is the project wiki.",
+    "version": 5,
+    "author": {
+      "id": 3,
+      "name": "Admin User"
+    },
+    "comments": "Updated introduction",
+    "parent": null,
+    "protected": false,
+    "created_on": "2026-02-01T00:00:00Z",
+    "updated_on": "2026-02-15T00:00:00Z"
+  }
+}
+```
+
+---
+
+## Create/Update Wiki Page
+
+Creates a new page or updates an existing one.
+
+### Request
+
+`PUT /projects/:project_id/wiki/:title.json`
+
+### Request Body
+
+```json
+{
+  "wiki_page": {
+    "text": "h1. Page Title\n\nPage content here...",
+    "comments": "Initial version",
+    "parent_title": "Home"
+  }
+}
+```
+
+### Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| text | string | Page content (required) |
+| comments | string | Edit comment |
+| parent_title | string | Parent page title |
+| version | integer | Expected version (optimistic locking) |
+
+### Examples
+
+**curl**
+```bash
+curl -X PUT \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "wiki_page": {
+      "text": "h1. Getting Started\n\nWelcome to our project!",
+      "comments": "Created page"
+    }
+  }' \
+  "https://redmine.example.com/projects/myproject/wiki/Getting_Started.json"
+```
+
+**Node.js**
+```javascript
+await client.put('/projects/myproject/wiki/Getting_Started.json', {
+  wiki_page: {
+    text: '# Getting Started\n\nWelcome to our project!',
+    comments: 'Created page'
+  }
+});
+```
+
+**Python**
+```python
+requests.put(
+    f"{base_url}/projects/myproject/wiki/Getting_Started.json",
+    headers={
+        'X-Redmine-API-Key': api_key,
+        'Content-Type': 'application/json'
+    },
+    json={
+        'wiki_page': {
+            'text': '# Getting Started\n\nWelcome!',
+            'comments': 'Created page'
+        }
+    }
+)
+```
+
+### Response
+
+**201 Created** (new page) or **200 OK** (update)
+
+---
+
+## Delete Wiki Page
+
+Deletes a wiki page.
+
+### Request
+
+`DELETE /projects/:project_id/wiki/:title.json`
+
+### Examples
+
+**curl**
+```bash
+curl -X DELETE \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Old_Page.json"
+```
+
+### Response
+
+**204 No Content**
+
+---
+
+## Page History (Fork Feature)
+
+Returns the version history of a wiki page.
+
+### Request
+
+`GET /projects/:project_id/wiki/:title/history.json`
+
+### Examples
+
+**curl**
+```bash
+curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Home/history.json"
+```
+
+### Response
+
+```json
+{
+  "versions": [
+    {
+      "version": 5,
+      "author": {"id": 3, "name": "Admin User"},
+      "comments": "Updated introduction",
+      "updated_on": "2026-02-15T00:00:00Z"
+    },
+    {
+      "version": 4,
+      "author": {"id": 5, "name": "John Smith"},
+      "comments": "Fixed typos",
+      "updated_on": "2026-02-10T00:00:00Z"
+    }
+  ],
+  "total_count": 5,
+  "offset": 0,
+  "limit": 25
+}
+```
+
+---
+
+## Rename Page (Fork Feature)
+
+Renames a wiki page.
+
+### Request
+
+`POST /projects/:project_id/wiki/:title/rename.json`
+
+### Request Body
+
+```json
+{
+  "wiki_page": {
+    "title": "New_Title",
+    "redirect_existing_links": true
+  }
+}
+```
+
+### Examples
+
+**curl**
+```bash
+curl -X POST \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "wiki_page": {
+      "title": "Getting_Started_Guide",
+      "redirect_existing_links": true
+    }
+  }' \
+  "https://redmine.example.com/projects/myproject/wiki/Getting_Started/rename.json"
+```
+
+### Response
+
+**204 No Content**
+
+---
+
+## Protect Page (Fork Feature)
+
+Protects or unprotects a wiki page.
+
+### Request
+
+`POST /projects/:project_id/wiki/:title/protect.json`
+
+### Request Body
+
+```json
+{
+  "wiki_page": {
+    "protected": true
+  }
+}
+```
+
+### Examples
+
+**curl**
+```bash
+curl -X POST \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"wiki_page": {"protected": true}}' \
+  "https://redmine.example.com/projects/myproject/wiki/Home/protect.json"
+```
+
+### Response
+
+**204 No Content**
+
+---
+
+## Common Use Cases
+
+### Export Wiki to Files
+
+Export all wiki pages to local files:
+
+```python
+import os
+
+def export_wiki(project_id, output_dir):
+    # Get page list
+    response = requests.get(
+        f'{base_url}/projects/{project_id}/wiki/index.json',
+        headers={'X-Redmine-API-Key': api_key}
+    )
+    pages = response.json()['wiki_pages']
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    for page_info in pages:
+        # Get page content
+        page_response = requests.get(
+            f'{base_url}/projects/{project_id}/wiki/{page_info["title"]}.json',
+            headers={'X-Redmine-API-Key': api_key}
+        )
+        page = page_response.json()['wiki_page']
+
+        # Save to file
+        filename = f"{page['title'].replace('/', '_')}.md"
+        with open(os.path.join(output_dir, filename), 'w') as f:
+            f.write(page['text'])
+
+        print(f"Exported: {page['title']}")
+
+# Usage
+export_wiki('myproject', './wiki_export')
+```
+
+### Create Documentation Structure
+
+Create a documentation hierarchy:
+
+```javascript
+async function createDocStructure(projectId, pages) {
+  for (const page of pages) {
+    await client.put(
+      `/projects/${projectId}/wiki/${page.title.replace(/ /g, '_')}.json`,
+      {
+        wiki_page: {
+          text: page.content,
+          parent_title: page.parent,
+          comments: 'Initial creation'
+        }
+      }
+    );
+    console.log(`Created: ${page.title}`);
+  }
+}
+
+// Usage
+const docs = [
+  { title: 'Home', content: '# Welcome\n\nProject documentation.', parent: null },
+  { title: 'Installation', content: '# Installation\n\nHow to install.', parent: 'Home' },
+  { title: 'Configuration', content: '# Configuration\n\nHow to configure.', parent: 'Home' }
+];
+
+await createDocStructure('myproject', docs);
+```
+
+---
+
+## Permissions
+
+| Permission | Description |
+|------------|-------------|
+| :view_wiki_pages | View wiki pages |
+| :edit_wiki_pages | Edit wiki pages |
+| :delete_wiki_pages | Delete wiki pages |
+| :rename_wiki_pages | Rename wiki pages |
+| :protect_wiki_pages | Protect/unprotect pages |
+
+---
+
+## Related Resources
+
+- [Authentication](REST-API-Authentication) - API keys and auth methods
+- [Projects API](REST-API-Projects) - Managing projects
+- [Attachments API](REST-API-Attachments) - File attachments
