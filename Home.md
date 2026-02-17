@@ -20,7 +20,8 @@ This repository is forked from the official Redmine project at commit `856a80eca
 8. **Bulk Operations API** - Bulk update/delete issues via API
 9. **Activities REST API** - Activity timeline feed with filters
 10. **Reactions REST API** - Add/remove reactions on issues, journals, messages, news, comments
-11. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
+11. **Elasticsearch Search** - Optional full-text search with permission-aware filtering
+12. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
 
 ### Quick Links
 
@@ -45,6 +46,7 @@ Step-by-step guides for using Redmine effectively.
 
 Documentation for features added in this fork.
 
+- **[Elasticsearch Search](Elasticsearch-Search)** - Optional full-text search with Elasticsearch
 - **[Labels](Labels)** - Colored tags for issues ([REST API](Labels-REST-API))
 - **[Mermaid Diagrams](Mermaid-Diagrams)** - Flowcharts and diagrams in wiki/issues
 - **[Webhooks](Webhooks-REST-API)** - Webhook management ([Use Cases](Webhooks-Use-Cases))

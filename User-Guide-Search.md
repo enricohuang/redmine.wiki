@@ -18,6 +18,12 @@ The search box is in the top-right corner of every page.
 
 ![Search Results](images/search-with-options.png)
 
+Results show:
+- Content type icon
+- Title with highlighted matches
+- Preview snippet
+- Date and project
+
 ---
 
 ## Guide Contents
@@ -37,6 +43,39 @@ The search box is in the top-right corner of every page.
 | Exclude term | Use minus: `term -exclude` |
 | Filter results | Check/uncheck content types |
 | Project scope | Select project or "All projects" |
+
+---
+
+## Elasticsearch (Optional)
+
+This Redmine fork supports Elasticsearch for faster, more powerful search.
+
+### For Users
+
+When Elasticsearch is enabled:
+- **Faster results** - Especially on large databases
+- **Better relevance** - Results ranked by match quality
+- **Highlighted matches** - Search terms highlighted in yellow
+- **Same interface** - No changes to how you search
+
+### For Administrators
+
+See **[Elasticsearch Search](Elasticsearch-Search)** for setup instructions:
+
+1. **Requirements**: Elasticsearch 8.x server
+2. **Configuration**: Edit `config/elasticsearch.yml`
+3. **Setup commands**:
+   ```bash
+   bundle exec rake redmine:elasticsearch:create_index
+   bundle exec rake redmine:elasticsearch:reindex_all
+   ```
+
+### Permission Note
+
+Search results respect all Redmine permissions:
+- You only see content from projects you have access to
+- Private issues only visible to authorized users
+- Role-based visibility settings are enforced
 
 ---
 
