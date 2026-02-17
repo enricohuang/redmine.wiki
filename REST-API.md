@@ -88,24 +88,26 @@ All endpoints return JSON. Set `Accept: application/json` header or use `.json` 
 | **Enumerations** | Priorities, activities, etc. | [Enumerations API](REST-API-Enumerations) |
 | **Custom Fields** | Custom field definitions | [Custom Fields API](REST-API-Custom-Fields) |
 
+### Additional Resources
+
+| Resource | Description | Documentation |
+|----------|-------------|---------------|
+| **Issue Categories** | Categorize issues within projects | [Issue Categories API](REST-API-Issue-Categories) |
+| **Issue Relations** | Link related issues | [Issue Relations API](REST-API-Issue-Relations) |
+| **Queries** | Saved issue filters | [Queries API](REST-API-Queries) |
+| **Search** | Global search | [Search API](REST-API-Search) |
+| **My Account** | Current user profile | [My Account API](REST-API-My-Account) |
+| **Files** | Project file management | [Files API](REST-API-Files) |
+
 ### Fork-Specific Resources
 
 These APIs are available in this Redmine fork:
 
 | Resource | Description | Documentation |
 |----------|-------------|---------------|
-| **Webhooks** | Event notifications to external systems | [Webhooks API](REST-API-Webhooks) |
-| **Journals** | Issue comments (direct access) | [Journals API](REST-API-Journals) |
-| **Labels** | Issue tags/labels | [Labels API](REST-API-Labels) |
-
----
-
-## Use Case Scenarios
-
-- [CI/CD Integration](REST-API-Scenario-CI-CD) - Automate issue creation from builds
-- [Issue Automation](REST-API-Scenario-Automation) - Workflow automation scripts
-- [Project Setup](REST-API-Scenario-Project-Setup) - Bootstrap projects via API
-- [Reporting](REST-API-Scenario-Reporting) - Export data for reports
+| **Webhooks** | Event notifications to external systems | [Webhooks API](Webhooks-REST-API) |
+| **Journals** | Issue comments (direct access) | [Journals API](Journals-REST-API) |
+| **Labels** | Issue tags/labels | [Labels API](Labels-REST-API) |
 
 ---
 
