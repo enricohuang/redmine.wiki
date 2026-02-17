@@ -37,6 +37,10 @@ Complete REST API reference with examples in curl, Node.js, and Python.
 ### Bulk Operations
 - [Bulk Operations API](REST-API-Bulk-Operations) - Bulk update/delete issues
 
+### Activity & Engagement
+- [Activities API](REST-API-Activities) - Activity feeds and timeline
+- [Reactions API](REST-API-Reactions) - Likes/reactions on issues, comments, etc.
+
 ### Search & Utilities
 - [Search API](REST-API-Search) - Global content search
 - [Queries API](REST-API-Queries) - Saved issue filters
@@ -105,7 +109,9 @@ This repository is forked from the official Redmine project at commit `856a80eca
 6. **Boards & Messages REST API** - Full CRUD API for discussion forums (boards, topics, replies)
 7. **Documents REST API** - Full CRUD API for project documents with attachments
 8. **Bulk Operations API** - Bulk update/delete issues via API
-9. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
+9. **Activities REST API** - Activity timeline feed with filters
+10. **Reactions REST API** - Add/remove reactions on issues, journals, messages, news, comments
+11. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
 
 ## Quick Links
 
