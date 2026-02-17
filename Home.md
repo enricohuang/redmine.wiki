@@ -53,6 +53,39 @@ Complete REST API reference with examples in curl, Node.js, and Python.
 - [Enumerations API](REST-API-Enumerations) - Priorities, activities, categories
 - [Custom Fields API](REST-API-Custom-Fields) - Custom field definitions (admin)
 
+## User Guide
+
+A comprehensive guide for using Redmine, from basic concepts to advanced features.
+
+### Getting Started
+- **[User Guide](User-Guide)** - Main entry point with overview
+- [Core Concepts](User-Guide-Concepts) - Projects, issues, trackers, statuses, and more
+
+### Issues & Work Management
+- [Working with Issues](User-Guide-Issues) - Creating, viewing, and updating issues
+- [Advanced Issue Features](User-Guide-Issues-Advanced) - Subtasks, relations, watchers, labels
+- [Finding Issues with Filters](User-Guide-Issue-Filters) - Filters, operators, saved queries
+
+### Project Navigation
+- [Working with Projects](User-Guide-Projects) - Project overview and navigation
+- [Roadmap & Versions](User-Guide-Roadmap) - Release planning and milestones
+- [Gantt & Calendar](User-Guide-Gantt-Calendar) - Timeline visualization
+
+### Productivity
+- [Time Tracking](User-Guide-Time-Tracking) - Logging hours and reports
+- [Wiki Documentation](User-Guide-Wiki) - Creating project documentation
+- [My Page](User-Guide-My-Page) - Personal dashboard
+- [Search](User-Guide-Search) - Finding content across Redmine
+
+### Communication
+- [News](User-Guide-News) - Project announcements
+- [Documents](User-Guide-Documents) - Document management
+- [Forums](User-Guide-Forums) - Discussion boards
+- [Files](User-Guide-Files) - Project file sharing
+- [Repository](User-Guide-Repository) - Source code browsing
+
+---
+
 ## Features
 
 ### Webhooks REST API
