@@ -12,6 +12,7 @@ Complete REST API reference with examples in curl, Node.js, and Python.
 - [Pagination](REST-API-Pagination) - Navigating large result sets
 - [Issues API](REST-API-Issues) - Create, read, update, delete issues (most used API)
 - [Projects API](REST-API-Projects) - Project management and lifecycle
+- [Users API](REST-API-Users) - User account management (admin)
 
 ## Features
 
