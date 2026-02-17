@@ -28,6 +28,14 @@ Complete REST API reference with examples in curl, Node.js, and Python.
 - [Attachments API](REST-API-Attachments) - File upload and download
 - [Files API](REST-API-Files) - Project file management
 - [News API](REST-API-News) - Project announcements
+- [Documents API](REST-API-Documents) - Project documents with attachments
+
+### Collaboration
+- [Boards API](REST-API-Boards) - Discussion forums/boards management
+- [Messages API](REST-API-Messages) - Forum topics and replies
+
+### Bulk Operations
+- [Bulk Operations API](REST-API-Bulk-Operations) - Bulk update/delete issues
 
 ### Search & Utilities
 - [Search API](REST-API-Search) - Global content search
@@ -94,7 +102,10 @@ This repository is forked from the official Redmine project at commit `856a80eca
 3. **Wiki REST API** - Added history, rename, and protect endpoints with pagination support
 4. **Labels (Issue Tags)** - Built-in colored label system for issues with tag-input widget, filters, and REST API
 5. **Mermaid Diagrams** - Built-in support for rendering Mermaid.js diagrams in Markdown content
-6. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
+6. **Boards & Messages REST API** - Full CRUD API for discussion forums (boards, topics, replies)
+7. **Documents REST API** - Full CRUD API for project documents with attachments
+8. **Bulk Operations API** - Bulk update/delete issues via API
+9. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
 
 ## Quick Links
 
