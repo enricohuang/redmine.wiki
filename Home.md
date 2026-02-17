@@ -6,13 +6,32 @@ This is a fork of [Redmine](https://github.com/redmine/redmine) with additional 
 
 Complete REST API reference with examples in curl, Node.js, and Python.
 
+### Getting Started
 - **[REST API](REST-API)** - Main documentation with quick start and resource overview
 - [Authentication](REST-API-Authentication) - API keys, Basic Auth, user impersonation
 - [Error Handling](REST-API-Errors) - HTTP status codes and troubleshooting
 - [Pagination](REST-API-Pagination) - Navigating large result sets
+
+### Core Resources
 - [Issues API](REST-API-Issues) - Create, read, update, delete issues (most used API)
 - [Projects API](REST-API-Projects) - Project management and lifecycle
 - [Users API](REST-API-Users) - User account management (admin)
+- [Time Entries API](REST-API-Time-Entries) - Time tracking and logging
+- [Versions API](REST-API-Versions) - Release and milestone management
+- [Wiki API](REST-API-Wiki) - Wiki page management with history, rename, protect
+
+### Organization & Access
+- [Groups API](REST-API-Groups) - User group management (admin)
+- [Memberships API](REST-API-Memberships) - Project member role assignments
+- [Attachments API](REST-API-Attachments) - File upload and download
+- [News API](REST-API-News) - Project announcements
+
+### Reference Data (Read-only)
+- [Trackers API](REST-API-Trackers) - Issue types (Bug, Feature, etc.)
+- [Issue Statuses API](REST-API-Issue-Statuses) - Workflow states
+- [Roles API](REST-API-Roles) - Permission definitions
+- [Enumerations API](REST-API-Enumerations) - Priorities, activities, categories
+- [Custom Fields API](REST-API-Custom-Fields) - Custom field definitions (admin)
 
 ## Features
 
