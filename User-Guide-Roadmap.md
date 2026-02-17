@@ -2,6 +2,8 @@
 
 The Roadmap helps you plan releases and track progress toward milestones. This guide shows you how to use versions and the roadmap view.
 
+---
+
 ## Understanding Versions
 
 A **version** (also called a milestone) represents a release or goal that groups related issues together.
@@ -15,16 +17,6 @@ A **version** (also called a milestone) represents a release or goal that groups
 | Sprint 5 | Sprint | Agile sprint |
 | Q1 Goals | Milestone | Quarterly objectives |
 | Backlog | Bucket | Future work, not scheduled |
-
-### Version Properties
-
-| Property | Description |
-|----------|-------------|
-| **Name** | Version identifier (e.g., "v2.0") |
-| **Description** | What's included in this release |
-| **Status** | Open, Locked, or Closed |
-| **Due date** | Target completion date |
-| **Wiki page** | Link to release notes |
 
 ---
 
@@ -52,6 +44,16 @@ v2.0 [████████░░░░░░░░░░░░] 40%
 - Green = completed/closed issues
 - Empty = open issues
 - Percentage = ratio of closed to total
+
+---
+
+## Viewing Completed Versions
+
+By default, closed versions are hidden. To see all:
+
+![Roadmap with Completed](images/roadmap-with-completed.png)
+
+Check **Show completed versions** to include them.
 
 ---
 
@@ -105,7 +107,7 @@ stateDiagram-v2
 ```
 
 | Status | Meaning |
-|--------|---------|
+|--------|------------|
 | **Open** | Accepting new issues |
 | **Locked** | No new issues, work continues |
 | **Closed** | Released and complete |
@@ -169,11 +171,6 @@ gantt
 - Check "Include subprojects" to see subproject issues
 - Useful for parent project roadmaps
 
-### Completed Versions
-
-- By default, closed versions are hidden
-- Check "Show completed versions" to see all
-
 ### Filter by Tracker
 
 - Show only bugs, features, or specific types
@@ -224,6 +221,7 @@ Example version with 10 issues:
 | Assign issue to version | Issue → Target version field |
 | Track progress | Check version progress bars |
 | View all versions | Include completed versions option |
+| Show subprojects | Check "Include subprojects" |
 
 ---
 

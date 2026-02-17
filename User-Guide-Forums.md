@@ -2,6 +2,8 @@
 
 Forums provide discussion spaces for project communication, questions, and conversations that don't fit into issues.
 
+---
+
 ## What are Forums?
 
 Forums are:
@@ -60,7 +62,10 @@ Each project can have multiple boards:
 
 ### Topics
 
-Each board contains topics:
+Each board contains topics (threads):
+
+![Forum Topics](images/forum-topics.png)
+
 - Started by a user
 - Has a subject and initial message
 - Collects replies
@@ -88,6 +93,12 @@ Replies within a topic:
 - Author
 - Reply count
 - Last message date
+
+### Topic Detail
+
+Click a topic to see the full discussion:
+
+![Forum Topic Detail](images/forum-topic-detail.png)
 
 ### Sticky Topics
 
@@ -212,6 +223,7 @@ Use global search:
 | Task | How To |
 |------|--------|
 | View forums | Project menu → Forums |
+| View topics | Click board name |
 | Read topic | Click topic subject |
 | Reply | Open topic → write message |
 | New topic | Forum → New message |

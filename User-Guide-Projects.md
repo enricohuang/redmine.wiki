@@ -2,6 +2,25 @@
 
 Projects are the containers that organize all your work in Redmine. This guide shows you how to navigate and use project features effectively.
 
+---
+
+## Finding Projects
+
+### Projects List
+
+Click **Projects** in the top menu to see all accessible projects:
+
+![Projects List](images/projects-list.png)
+
+### Project Jump Menu
+
+Use the project dropdown (top-left corner) to:
+- See recent projects
+- Quick switch between projects
+- Access project directly
+
+---
+
 ## Project Overview
 
 When you open a project, you see its overview page:
@@ -18,17 +37,7 @@ When you open a project, you see its overview page:
 
 ---
 
-## Navigating Projects
-
-### Finding Projects
-
-**From the top menu:**
-- Click **Projects** to see all projects you have access to
-
-**From the jump menu:**
-- The project dropdown (top left) shows recent projects
-
-### Project Menu
+## Project Menu
 
 Once in a project, you'll see these tabs:
 
@@ -71,13 +80,13 @@ The Activity page shows everything happening in the project:
 ### Filtering Activity
 
 Use checkboxes to show/hide:
-- ☑ Issues
-- ☑ Changesets
-- ☑ News
-- ☑ Documents
-- ☑ Files
-- ☑ Wiki edits
-- ☑ Messages
+- Issues
+- Changesets
+- News
+- Documents
+- Files
+- Wiki edits
+- Messages
 
 ### Activity Feed Tips
 
@@ -93,12 +102,12 @@ Projects can be organized in a hierarchy:
 
 ```mermaid
 graph TB
-    A["🏢 Company Projects"]
-    B["📦 Product A"]
-    C["📦 Product B"]
-    D["🔧 Frontend"]
-    E["🔧 Backend"]
-    F["🔧 Mobile"]
+    A["Company Projects"]
+    B["Product A"]
+    C["Product B"]
+    D["Frontend"]
+    E["Backend"]
+    F["Mobile"]
 
     A --> B
     A --> C
@@ -121,9 +130,76 @@ graph TB
 
 ---
 
+## Project Members
+
+See who's on the project team:
+
+![Project Members](images/project-members.png)
+
+### Viewing Members
+
+1. Go to project **Settings**
+2. Click **Members** tab
+3. See all members and roles
+
+### Member Information
+
+- **Name** - Team member
+- **Role** - Their permission level (Manager, Developer, etc.)
+- **Email** - Contact (may be hidden based on settings)
+
+### Why Members Matter
+
+- Only members can access private projects
+- Roles determine what each person can do
+- Assignees must be project members
+
+---
+
+## Project Settings
+
+If you have Manager or similar role, you can access settings:
+
+![Project Settings](images/project-settings.png)
+
+### Information Tab
+
+- Project name and identifier
+- Description
+- Homepage URL
+- Public/private visibility
+
+### Modules Tab
+
+Enable/disable features:
+- Issue tracking
+- Time tracking
+- News
+- Documents
+- Wiki
+- And more
+
+### Members Tab
+
+- Add/remove members
+- Assign roles
+
+### Versions Tab
+
+- Create release milestones
+- Set target dates
+
+### Issue Tracking Tab
+
+- Enable trackers
+- Define categories
+- Set default assignee
+
+---
+
 ## Project Modules
 
-Redmine features can be enabled/disabled per project.
+Redmine features can be enabled/disabled per project:
 
 ### Common Modules
 
@@ -150,45 +226,6 @@ Redmine features can be enabled/disabled per project.
 
 ---
 
-## Project Members
-
-See who's on the project team:
-
-1. Go to project **Overview**
-2. Look at the **Members** section
-3. Or check **Settings** → **Members** (if permitted)
-
-### Member Information
-
-- **Name** - Team member
-- **Role** - Their permission level (Manager, Developer, etc.)
-- **Email** - Contact (may be hidden based on settings)
-
-### Why Members Matter
-
-- Only members can access private projects
-- Roles determine what each person can do
-- Assignees must be project members
-
----
-
-## Switching Projects
-
-### Quick Switch
-
-Use the project dropdown in the top-left corner:
-- Shows your recent projects
-- Click to switch instantly
-
-### Projects List
-
-Click **Projects** in the main menu:
-- See all accessible projects
-- Filter by name or other criteria
-- Star favorite projects (if enabled)
-
----
-
 ## Cross-Project Features
 
 Some features work across multiple projects:
@@ -207,37 +244,20 @@ Some features work across multiple projects:
 
 ---
 
-## Project Settings (If Permitted)
+## Switching Projects
 
-If you have Manager or similar role:
+### Quick Switch
 
-### Information
+Use the project dropdown in the top-left corner:
+- Shows your recent projects
+- Click to switch instantly
 
-- Project name and identifier
-- Description
-- Homepage URL
-- Public/private visibility
+### Projects List
 
-### Modules
-
-- Enable/disable features
-- Customize project capabilities
-
-### Members
-
-- Add/remove members
-- Assign roles
-
-### Versions
-
-- Create release milestones
-- Set target dates
-
-### Issue Tracking
-
-- Enable trackers
-- Define categories
-- Default query
+Click **Projects** in the main menu:
+- See all accessible projects
+- Filter by name or other criteria
+- Star favorite projects (if enabled)
 
 ---
 
@@ -269,8 +289,9 @@ If you have Manager or similar role:
 |------|--------|
 | Find projects | Main menu → Projects |
 | Switch project | Project dropdown (top-left) |
+| View overview | Project menu → Overview |
 | View activity | Project menu → Activity |
-| See members | Overview → Members section |
+| See members | Settings → Members tab |
 | Check what's enabled | Look at project menu tabs |
 
 ---
@@ -278,7 +299,7 @@ If you have Manager or similar role:
 ## Next Steps
 
 - [Roadmap & Versions](User-Guide-Roadmap)
-- [Back to Issues](User-Guide-Issues)
+- [Issues](User-Guide-Issues)
 
 ---
 

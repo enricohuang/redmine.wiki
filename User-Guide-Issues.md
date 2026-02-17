@@ -1,105 +1,195 @@
-# Managing Issues
+# Working with Issues
 
-Issues are at the heart of Redmine. This guide shows you how to create, view, update, and track issues effectively.
+Issues are the core of Redmine - they represent tasks, bugs, features, or any unit of work you want to track.
 
-## Viewing Issues
+## What is an Issue?
 
-### Issue List
+An issue is a trackable work item with:
+- A unique number (#123)
+- A subject (title)
+- A description
+- Status, priority, and other attributes
+- History of all changes
 
-Click **Issues** in the project menu to see all issues:
+---
+
+## Viewing the Issue List
+
+### The Issues Tab
+
+Go to **Project menu → Issues** to see all issues:
 
 ![Issue List](images/issue-list.png)
 
-**What you'll see:**
-- Issue number and subject
-- Tracker type (Bug, Feature, etc.)
-- Status and priority
-- Assignee
-- Updated date
+### What You See
 
-**Quick Actions:**
-- Click an issue number or subject to open it
+| Column | Meaning |
+|--------|---------|
+| **#** | Issue number (click to view) |
+| **Tracker** | Type (Bug, Feature, etc.) |
+| **Subject** | Issue title |
+| **Status** | Current state |
+| **Priority** | Urgency level |
+| **Assignee** | Who's responsible |
+| **Updated** | Last change date |
+
+### Sorting and Columns
+
 - Click column headers to sort
-- Use checkboxes for bulk actions
+- Multiple clicks cycle through ascending/descending
+- Customize columns via **Options**
 
-### Issue Detail Page
+---
 
-Click any issue to see its full details:
+## Filtering Issues
+
+Use filters to find specific issues:
+
+![Filter Panel](images/filter-panel.png)
+
+### Adding Filters
+
+1. Click **Add filter** dropdown
+2. Select a field (Status, Assignee, etc.)
+3. Choose operator and value
+4. Click **Apply**
+
+### Common Filters
+
+| Filter | Use Case |
+|--------|----------|
+| Status = Open | Show only active issues |
+| Assignee = me | My assigned work |
+| Priority = High/Urgent | Important issues |
+| Updated in last 7 days | Recent activity |
+
+See [Finding Issues with Filters](User-Guide-Issue-Filters) for advanced filtering.
+
+---
+
+## Grouping Issues
+
+Organize issues by grouping them:
+
+### Group by Status
+
+![Issues Grouped by Status](images/issue-list-grouped.png)
+
+### Group by Assignee
+
+![Issues by Assignee](images/issue-list-by-assignee.png)
+
+### Group by Priority
+
+![Issues by Priority](images/issue-list-by-priority.png)
+
+### How to Group
+
+1. Click **Options** below filters
+2. Set **Group by** to desired field
+3. Click **Apply**
+
+---
+
+## Viewing Issue Details
+
+Click any issue number or subject to see full details:
 
 ![Issue Detail](images/issue-detail.png)
 
-**Key Sections:**
+### Issue Header
 
-1. **Header** - Issue number, subject, and quick action buttons
-2. **Properties** - Status, priority, assignee, dates, and custom fields
-3. **Description** - Full details about the issue
-4. **Subtasks** - Child issues (if any)
-5. **Related Issues** - Links to other issues
-6. **History** - All changes and comments
+- **Subject** - Issue title
+- **Tracker** and **Status** - Type and state
+- **Priority** - Urgency level
+- **Author** - Who created it
+- **Assignee** - Who's working on it
+
+### Attributes Section
+
+| Attribute | Description |
+|-----------|-------------|
+| **Start date** | When work begins |
+| **Due date** | Deadline |
+| **% Done** | Progress percentage |
+| **Estimated hours** | Time estimate |
+| **Target version** | Release milestone |
+
+### Description
+
+The main content explaining what needs to be done.
+
+### Labels
+
+Issues can have colored labels for quick categorization:
+
+![Issue with Labels](images/issue-with-labels.png)
+
+---
+
+## Issue History
+
+Every issue tracks its complete history:
+
+![Issue Comments](images/issue-comments.png)
+
+### What's Tracked
+
+- All field changes (status, assignee, etc.)
+- Comments and notes
+- File attachments
+- Time logged
+
+### Reading History
+
+Each entry shows:
+- Who made the change
+- When it happened
+- What changed (old → new values)
+- Any notes added
 
 ---
 
 ## Creating an Issue
 
-### Step-by-Step
+### New Issue Form
 
-1. Go to your project
-2. Click **New issue** in the project menu
-3. Fill out the form
-4. Click **Create**
+Go to **Project menu → New issue**:
 
 ![Create Issue Form](images/create-issue-form.png)
 
 ### Required Fields
 
-| Field | What to enter |
-|-------|---------------|
-| **Tracker** | Select the type (Bug, Feature, Task, etc.) |
-| **Subject** | A clear, descriptive title |
-
-### Optional But Helpful Fields
-
-| Field | When to use |
+| Field | Description |
 |-------|-------------|
-| **Description** | Always! Add context, steps, acceptance criteria |
-| **Status** | Usually defaults to "New" |
-| **Priority** | Set if it's not "Normal" |
-| **Assignee** | If you know who should handle it |
-| **Version** | If targeting a specific release |
-| **Start/Due date** | For scheduling and Gantt charts |
-| **Estimated time** | For time planning |
-| **% Done** | Usually set later as work progresses |
+| **Tracker** | Issue type (Bug, Feature, Support) |
+| **Subject** | Brief title |
 
-### Writing a Good Description
+### Optional Fields
 
-**For Bugs:**
-```
-## Steps to Reproduce
-1. Go to the login page
-2. Enter valid credentials
-3. Click "Login"
+| Field | Description |
+|-------|-------------|
+| **Description** | Detailed explanation |
+| **Status** | Initial state (usually "New") |
+| **Priority** | Urgency level |
+| **Assignee** | Who should work on it |
+| **Target version** | Release milestone |
+| **Start date** | When to begin |
+| **Due date** | Deadline |
+| **Estimated hours** | Time estimate |
+| **% Done** | Initial progress |
 
-## Expected Result
-User should be logged in and redirected to dashboard
+### Filling the Form
 
-## Actual Result
-Error message "Server error" appears
+![Create Issue Form Filled](images/create-issue-form-filled.png)
 
-## Environment
-- Browser: Chrome 120
-- OS: Windows 11
-```
+### Tips for Good Issues
 
-**For Features:**
-```
-## User Story
-As a user, I want to export reports as PDF so that I can share them with stakeholders.
-
-## Acceptance Criteria
-- [ ] Export button on report page
-- [ ] PDF includes all visible data
-- [ ] Works in all supported browsers
-```
+1. **Clear subject** - Summarize the issue in one line
+2. **Detailed description** - Include steps to reproduce, expected behavior
+3. **Set priority** - Help team prioritize
+4. **Assign if known** - Speed up workflow
+5. **Add labels** - Enable easy categorization
 
 ---
 
@@ -107,146 +197,93 @@ As a user, I want to export reports as PDF so that I can share them with stakeho
 
 ### Quick Update
 
-1. Open the issue
-2. Scroll to the bottom
-3. Make changes in the update form
-4. Add a comment explaining your changes
-5. Click **Submit**
+On the issue page, use the **Update** section at the bottom:
+- Add notes/comments
+- Change status, assignee, etc.
+- Log time spent
 
-### What You Can Update
+### Full Edit
 
-- **Status** - Move through the workflow
-- **Assignee** - Reassign to someone else
-- **% Done** - Update progress
-- **Priority** - Escalate or de-escalate
-- **Version** - Change target release
-- **Add notes** - Comment on progress
+Click **Edit** for the complete form:
 
-### Best Practices
+![Edit Issue Form](images/edit-issue-form.png)
 
-- **Always add a comment** when making changes - explain why
-- **Update status promptly** - helps the team know what's happening
-- **Be specific** - "Fixed the login bug" is better than "Done"
+### Common Updates
+
+| Action | How |
+|--------|-----|
+| Change status | Update → Status dropdown |
+| Add comment | Update → Notes field |
+| Reassign | Update → Assignee dropdown |
+| Update progress | Update → % Done |
+| Log time | Update → Log time |
 
 ---
 
 ## Adding Comments
 
-Comments (called "notes" in Redmine) are how you communicate about an issue.
+### Writing a Comment
 
-### When to Comment
+1. Scroll to **Update** section
+2. Enter text in **Notes** field
+3. Optionally change other fields
+4. Click **Submit**
 
-- Starting work on an issue
-- Asking for clarification
-- Providing updates
-- Explaining a decision
-- Documenting findings
+### Comment Tips
 
-### Formatting Comments
-
-You can use formatting in comments:
-
-| Format | Syntax | Result |
-|--------|--------|--------|
-| Bold | `*bold*` | **bold** |
-| Italic | `_italic_` | *italic* |
-| Code | `@code@` | `code` |
-| Link | `[[WikiPage]]` | Link to wiki |
-| Issue | `#123` | Link to issue #123 |
-
-### Private Notes
-
-If your role allows, you can mark notes as **Private**. Private notes are only visible to users with permission - useful for internal discussions.
+- **Be specific** - Reference what you did
+- **Update status** - Change status when appropriate
+- **Mention people** - Use @username to notify
+- **Attach files** - Add screenshots or logs
 
 ---
 
 ## Attaching Files
 
-### How to Attach
+### Adding Attachments
 
-1. Scroll to the **Files** section on an issue
-2. Click **Choose Files** or drag and drop
-3. Add a description (optional but helpful)
-4. Submit the update
+1. In Update or Edit mode
+2. Click **Choose Files** under Attachments
+3. Select file(s)
+4. Submit the form
 
-### Tips
+### Supported Files
 
-- **Screenshots** - Always helpful for bugs
-- **Log files** - For debugging
-- **Documents** - Specs, designs, etc.
-- **Size limits** - Check with your admin for maximum file size
+- Documents (PDF, Word, etc.)
+- Images (PNG, JPG, GIF)
+- Archives (ZIP, TAR)
+- Any file type
+
+### Attachment Tips
+
+- Add screenshots for bugs
+- Include log files for errors
+- Attach design mockups
+- Keep file sizes reasonable
 
 ---
 
 ## Watching Issues
 
-"Watching" an issue means you'll receive notifications when it changes.
+Get notified about issue changes:
 
 ### How to Watch
 
-- Click the **Watch** link on any issue
-- You automatically watch issues you create
-- You may automatically watch issues assigned to you
+1. Open the issue
+2. Click **Watch** (star icon)
 
-### Managing Watched Issues
+### What Happens
 
-Go to **My page** to see issues you're watching, or check your notification settings in **My account**.
+- Email notifications for updates
+- Watched issues appear on My Page
+- Unwatch anytime by clicking again
 
----
+### Who Gets Notified
 
-## Issue Workflow Tips
-
-### Moving Issues Through Status
-
-```mermaid
-graph LR
-    A[New] -->|Assign & Start| B[In Progress]
-    B -->|Complete Work| C[Resolved]
-    C -->|Verify| D[Closed]
-    C -->|Issues Found| B
-```
-
-**Typical Flow:**
-
-1. **New** → Issue is created
-2. **In Progress** → Someone is working on it
-3. **Resolved** → Work is done
-4. **Closed** → Verified and complete
-
-### When to Change Status
-
-| Situation | Action |
-|-----------|--------|
-| You start working | → In Progress |
-| Work is done | → Resolved |
-| Waiting for someone | → Feedback |
-| Verified and complete | → Closed |
-| Issue can't/won't be fixed | → Rejected |
-
----
-
-## Common Tasks
-
-### Find Issues Assigned to Me
-
-1. Go to **My page**
-2. Look at "Issues assigned to me" block
-
-Or:
-
-1. Go to project **Issues**
-2. Filter: Assignee = me
-
-### Find My Recently Updated Issues
-
-1. Click **Issues** → your project
-2. Sort by "Updated" (descending)
-
-### Reopen a Closed Issue
-
-1. Open the closed issue
-2. Change status back to "New" or "In Progress"
-3. Add a comment explaining why it's reopened
+- Issue author
+- Current assignee
+- Watchers
+- Anyone mentioned (@username)
 
 ---
 
@@ -255,18 +292,20 @@ Or:
 | Task | How To |
 |------|--------|
 | View issues | Project menu → Issues |
+| Filter issues | Add filter → set criteria → Apply |
+| Group issues | Options → Group by → Apply |
+| View details | Click issue number or subject |
 | Create issue | Project menu → New issue |
-| Update issue | Open issue → scroll down → Submit |
-| Add comment | Open issue → Notes field → Submit |
-| Attach file | Open issue → Files section → Choose |
-| Watch issue | Click "Watch" link on issue |
+| Update issue | Open issue → Update section |
+| Add comment | Open issue → Notes → Submit |
+| Watch issue | Open issue → Watch icon |
 
 ---
 
 ## Next Steps
 
-- [Advanced Issue Features](User-Guide-Issues-Advanced) - Subtasks, relations, bulk editing
-- [Finding Issues](User-Guide-Issue-Filters) - Filters and saved queries
+- [Advanced Issue Features](User-Guide-Issues-Advanced) - Subtasks, relations, bulk operations
+- [Finding Issues with Filters](User-Guide-Issue-Filters) - Advanced filtering
 
 ---
 

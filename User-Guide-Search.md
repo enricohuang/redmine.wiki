@@ -2,6 +2,8 @@
 
 Find issues, wiki pages, documents, and more with Redmine's search features.
 
+---
+
 ## Quick Search
 
 ### Using the Search Box
@@ -21,6 +23,10 @@ The search box is in the top-right corner of every page.
 ---
 
 ## Search Results
+
+View your search results:
+
+![Search Results](images/search-results.png)
 
 ### Result Types
 
@@ -72,24 +78,23 @@ graph TD
 
 ---
 
-## Search Options
+## Filtering Search Results
 
-### Filtering by Type
+Filter by content type:
+
+![Search Results Filtered](images/search-results-filtered.png)
+
+### Type Filters
 
 After searching, filter results:
-- ☑ Issues
-- ☑ News
-- ☑ Documents
-- ☑ Wiki pages
-- ☑ Changesets
-- ☑ Messages
+- Issues
+- News
+- Documents
+- Wiki pages
+- Changesets
+- Messages
 
 Uncheck types you don't need.
-
-### Filtering by Project
-
-- Select specific project
-- Or search across all
 
 ### Other Options
 

@@ -1,6 +1,8 @@
 # Time Tracking
 
-Time tracking helps you log hours spent on work, enabling reporting, billing, and productivity analysis. This guide shows you how to log and view time in Redmine.
+Time tracking helps you log hours spent on work, enabling reporting, billing, and productivity analysis.
+
+---
 
 ## Why Track Time?
 
@@ -28,6 +30,8 @@ The most common way to log time:
 2. Select the issue (optional)
 3. Fill out the form
 4. Submit
+
+### Log Time Form
 
 ![Log Time Form](images/log-time-form.png)
 
@@ -70,8 +74,8 @@ Common activities:
 
 ### Good Comments
 
-| ❌ Bad | ✅ Good |
-|--------|--------|
+| Bad | Good |
+|-----|------|
 | "Work" | "Fixed login validation bug" |
 | "Meeting" | "Sprint planning meeting with team" |
 | "Dev" | "Implemented user profile API endpoint" |
@@ -110,6 +114,8 @@ Shows:
 | **Report** | Aggregated summaries |
 
 ### Creating a Report
+
+![Time Report](images/time-report.png)
 
 1. Go to **Spent time**
 2. Click **Report** tab
@@ -166,7 +172,7 @@ Add filters for:
 ### On Issues
 
 | Field | Meaning |
-|-------|---------|
+|-------|---------||
 | **Estimated hours** | How long you think it will take |
 | **Spent time** | How long it actually took |
 | **Remaining** | Estimated - Spent (if negative, over budget) |
@@ -176,9 +182,9 @@ Add filters for:
 ```mermaid
 graph LR
     A[Estimated: 8h] --> B{Actual?}
-    B -->|6h| C[Under estimate ✓]
-    B -->|8h| D[Spot on! ✓✓]
-    B -->|12h| E[Over estimate ✗]
+    B -->|6h| C[Under estimate]
+    B -->|8h| D[Spot on!]
+    B -->|12h| E[Over estimate]
 ```
 
 ### Improving Estimates
@@ -244,7 +250,8 @@ graph LR
 
 | Task | How To |
 |------|--------|
-| Log time | Issue → Log time, or Spent time → Log time |
+| Log time from issue | Issue → Log time |
+| Log time directly | Spent time → Log time |
 | View entries | Project → Spent time |
 | Create report | Spent time → Report tab |
 | Edit entry | Find entry → pencil icon |

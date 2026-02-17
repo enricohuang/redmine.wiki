@@ -2,6 +2,8 @@
 
 Documents provide a way to organize and share files with categories, separate from the wiki and file attachments.
 
+---
+
 ## What are Documents?
 
 Documents are:
@@ -49,7 +51,11 @@ Common categories:
 
 ## Opening a Document
 
-Click the document title to see:
+Click the document title to see details:
+
+![Document Detail](images/document-detail.png)
+
+Shows:
 - Full description
 - Attached files
 - Download links
@@ -191,6 +197,7 @@ Add documents to your dashboard:
 | Task | How To |
 |------|--------|
 | View documents | Project menu → Documents |
+| Open document | Click document title |
 | Download file | Click file name |
 | Create document | Documents → New document |
 | Edit document | Open → Edit |

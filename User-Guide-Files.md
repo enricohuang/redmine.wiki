@@ -2,6 +2,8 @@
 
 The Files module provides a place to share release packages, downloads, and other versioned files.
 
+---
+
 ## What are Files?
 
 Files are:
@@ -24,6 +26,8 @@ Files are:
 ## Accessing Files
 
 Go to **Project menu → Files**:
+
+![Files](images/files.png)
 
 ### What You See
 

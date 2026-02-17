@@ -2,9 +2,11 @@
 
 My Page is your personalized dashboard showing everything relevant to you across all projects.
 
+---
+
 ## Accessing My Page
 
-Click **My page** in the top menu (or top-right user area).
+Click **My page** in the top menu (or top-right user area):
 
 ![My Page](images/my-page.png)
 
@@ -86,6 +88,38 @@ Issues you're monitoring:
 
 ---
 
+## Account Settings
+
+Access your personal settings:
+
+![Account Settings](images/account-settings.png)
+
+### Information Tab
+
+- First name, last name
+- Email address
+- Language preference
+- Time zone
+
+### Preferences
+
+- Email notifications
+- Default issue list settings
+- Theme preferences
+
+### API Access
+
+- View your API key
+- Generate new API key
+- Used for REST API authentication
+
+### Password
+
+- Change your password
+- Password requirements shown
+
+---
+
 ## Issue Block Options
 
 Each issue block can be configured:
@@ -162,6 +196,7 @@ graph TD
 | Customize blocks | Personalize this page |
 | Add a block | Drag from palette |
 | Remove a block | Click X on block |
+| Account settings | My account |
 | See issue details | Click issue in any block |
 
 ---

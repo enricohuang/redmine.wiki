@@ -2,6 +2,8 @@
 
 The Wiki is your project's documentation hub. It's where you can create guides, document decisions, and share knowledge with your team.
 
+---
+
 ## What is the Wiki?
 
 The Wiki is a collection of pages that:
@@ -27,11 +29,17 @@ Click **Wiki** in the project menu to see the start page:
 
 ![Wiki Page](images/wiki-page.png)
 
+### Wiki Index
+
+View all wiki pages:
+
+![Wiki Index](images/wiki-index.png)
+
 ### Navigating Pages
 
 - **Sidebar** - Quick links to important pages
 - **Links** - Click wiki links within pages
-- **Index** - Some wikis have an index page
+- **Index** - Shows all pages
 - **Search** - Use Redmine search to find wiki content
 
 ---
@@ -210,6 +218,12 @@ Project Documentation
     └── Contributing
 ```
 
+### Child Pages
+
+Wiki child pages appear in the sidebar:
+
+![Wiki Child Page](images/wiki-child-page.png)
+
 ### Sidebar Page
 
 Create a page named `Sidebar` for navigation links:
@@ -228,6 +242,8 @@ h3. Navigation
 ## Wiki History
 
 ### Viewing History
+
+![Wiki History](images/wiki-history.png)
 
 1. Open a wiki page
 2. Click **History** tab
@@ -309,6 +325,7 @@ If you have permission:
 | Task | How To |
 |------|--------|
 | View wiki | Project menu → Wiki |
+| View all pages | Wiki → Index |
 | Create page | Add [[Link]], then click it |
 | Edit page | Click "Edit" button |
 | View history | Page → History tab |

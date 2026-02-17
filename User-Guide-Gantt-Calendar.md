@@ -2,6 +2,8 @@
 
 Visualize your project timeline with Gantt charts and calendar views. These tools help you understand when work is happening and spot scheduling conflicts.
 
+---
+
 ## Gantt Chart
 
 The Gantt chart shows issues and versions on a timeline.
@@ -50,6 +52,10 @@ Change the view period:
 | **Days** | Detailed day-by-day view |
 | **Weeks** | Week columns |
 | **Months** | Month overview |
+
+### Zoomed View
+
+![Gantt Chart Months](images/gantt-chart-months.png)
 
 ### Navigation
 
@@ -121,26 +127,6 @@ Issues can be grouped under their target version:
 
 ---
 
-## Gantt Best Practices
-
-### For Accurate Charts
-
-1. **Set start dates** - Know when work begins
-2. **Set due dates** - Know when work should end
-3. **Update % done** - Show actual progress
-4. **Use versions** - Group related issues
-
-### Common Problems
-
-| Problem | Solution |
-|---------|----------|
-| Issues don't appear | Add start/due dates |
-| Bars too long | Set realistic due dates |
-| No progress shown | Update % done field |
-| Overlapping work | Review assignments |
-
----
-
 ## Calendar View
 
 The calendar shows issues by due date in a month view.
@@ -204,6 +190,26 @@ graph TD
     D -->|Yes| E[Use Calendar]
     D -->|No| F[Use Issue List]
 ```
+
+---
+
+## Gantt Best Practices
+
+### For Accurate Charts
+
+1. **Set start dates** - Know when work begins
+2. **Set due dates** - Know when work should end
+3. **Update % done** - Show actual progress
+4. **Use versions** - Group related issues
+
+### Common Problems
+
+| Problem | Solution |
+|---------|----------|
+| Issues don't appear | Add start/due dates |
+| Bars too long | Set realistic due dates |
+| No progress shown | Update % done field |
+| Overlapping work | Review assignments |
 
 ---
 

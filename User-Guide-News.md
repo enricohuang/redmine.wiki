@@ -2,6 +2,8 @@
 
 News is where project managers post announcements, updates, and important information for the team.
 
+---
+
 ## What is News?
 
 News posts are announcements that:
@@ -23,11 +25,11 @@ News posts are announcements that:
 
 ## Viewing News
 
-### Project News
+### News List
 
 Go to **Project menu → News**:
 
-![News List](images/news.png)
+![News List](images/news-list.png)
 
 ### What You See
 
@@ -38,7 +40,11 @@ Go to **Project menu → News**:
 
 ### Reading a Post
 
-Click the news title to see:
+Click the news title to see full details:
+
+![News Detail](images/news-detail.png)
+
+Shows:
 - Full content
 - All comments
 - Options to comment (if permitted)
