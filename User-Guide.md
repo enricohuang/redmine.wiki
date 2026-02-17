@@ -1,107 +1,116 @@
 # Redmine User Guide
 
-Welcome to Redmine! This guide will help you get started and make the most of this powerful project management tool.
+Welcome to Redmine! This guide will help you get started and make the most of this project management tool.
+
+---
 
 ## What is Redmine?
 
-Redmine is a project management and issue tracking system. Think of it as your team's central hub where you can:
+Redmine is a project management and issue tracking system:
 
-- **Track work** - Create and manage tasks (called "issues") from start to finish
-- **Collaborate** - Share information with your team through wikis, forums, and news
-- **Plan releases** - Organize work into versions and visualize progress on roadmaps
-- **Log time** - Track hours spent on tasks for reporting and billing
+- **Track work** - Create and manage tasks (issues) from start to finish
+- **Collaborate** - Share information through wikis, forums, and news
+- **Plan releases** - Organize work into versions and visualize on roadmaps
+- **Log time** - Track hours spent on tasks
 - **Stay informed** - Get notifications when things change
 
-## Quick Start
-
-### Your First Steps
-
-1. **Log in** to your Redmine account
-2. **Visit a project** - Click on a project name in the top menu or sidebar
-3. **Browse issues** - Click "Issues" in the project menu to see current tasks
-4. **Create an issue** - Click "New issue" to report a bug or request a feature
-
-### The Main Interface
+### Main Interface
 
 When you log in, you'll see "My Page" - your personal dashboard:
 
 ![My Page Dashboard](images/my-page.png)
 
-**Key areas:**
+---
 
-- **Top menu** - Quick links to your account, projects, and help
-- **Project menu** - Navigate between project features (Issues, Wiki, etc.)
-- **Sidebar** - Filters, saved queries, and project information
-- **Content area** - The main workspace
+## Guide Contents
 
-## Understanding Key Concepts
+### Getting Started
+- **[Core Concepts](User-Guide-Concepts)** - Projects, issues, trackers, statuses
 
-Before diving in, let's understand some important terms:
+### Issues
+- **[Working with Issues](User-Guide-Issues)** - Create, view, update issues
+  - [Viewing Issues](User-Guide-Issues-Viewing)
+  - [Creating Issues](User-Guide-Issues-Creating)
+  - [Updating Issues](User-Guide-Issues-Updating)
+- **[Advanced Features](User-Guide-Issues-Advanced)** - Subtasks, relations, labels
+- **[Finding Issues](User-Guide-Issue-Filters)** - Filters and saved queries
+  - [Filter Operators](User-Guide-Filters-Operators)
+  - [Common Filters](User-Guide-Filters-Common)
+  - [Saved Queries](User-Guide-Filters-Queries)
+  - [Grouping & Columns](User-Guide-Filters-Display)
 
-| Term | What it means |
-|------|---------------|
-| **Project** | A container that holds all related work - like a folder for everything about one product or initiative |
-| **Issue** | A single piece of work - could be a bug, feature request, task, or any trackable item |
-| **Tracker** | The type of issue (Bug, Feature, Task, Support, etc.) |
-| **Status** | Where the issue is in its lifecycle (New, In Progress, Resolved, Closed) |
-| **Version** | A release milestone that groups issues together |
-| **Priority** | How urgent the issue is (Low, Normal, High, Urgent) |
+### Projects
+- **[Working with Projects](User-Guide-Projects)** - Project navigation and settings
+  - [Finding Projects](User-Guide-Projects-Navigation)
+  - [Project Overview](User-Guide-Projects-Overview)
+  - [Activity Feed](User-Guide-Projects-Activity)
+  - [Project Settings](User-Guide-Projects-Settings)
+- **[Roadmap & Versions](User-Guide-Roadmap)** - Release planning
 
-For more details, see [Understanding Core Concepts](User-Guide-Concepts).
+### Time & Planning
+- **[Time Tracking](User-Guide-Time-Tracking)** - Log hours and reports
+  - [Logging Time](User-Guide-Time-Logging)
+  - [Viewing Time](User-Guide-Time-Viewing)
+  - [Time Reports](User-Guide-Time-Reports)
+- **[Gantt & Calendar](User-Guide-Gantt-Calendar)** - Visual planning
+  - [Gantt Chart](User-Guide-Gantt)
+  - [Calendar View](User-Guide-Calendar)
 
-## How Issues Flow Through the System
+### Documentation
+- **[Wiki](User-Guide-Wiki)** - Project documentation
+  - [Viewing Pages](User-Guide-Wiki-Viewing)
+  - [Creating Pages](User-Guide-Wiki-Creating)
+  - [Editing Pages](User-Guide-Wiki-Editing)
+  - [Formatting](User-Guide-Wiki-Formatting)
+  - [Mermaid Diagrams](User-Guide-Wiki-Diagrams)
+  - [History & Versions](User-Guide-Wiki-History)
+
+### Communication
+- **[Forums](User-Guide-Forums)** - Team discussions
+  - [Viewing Forums](User-Guide-Forums-Viewing)
+  - [Posting](User-Guide-Forums-Posting)
+- **[News](User-Guide-News)** - Project announcements
+- **[Documents](User-Guide-Documents)** - Document management
+- **[Files](User-Guide-Files)** - Project file sharing
+
+### Personal
+- **[My Page](User-Guide-My-Page)** - Personal dashboard
+  - [Dashboard Blocks](User-Guide-My-Page-Dashboard)
+  - [Customizing](User-Guide-My-Page-Customize)
+  - [Account Settings](User-Guide-My-Page-Account)
+- **[Search](User-Guide-Search)** - Finding content
+  - [Basic Search](User-Guide-Search-Basic)
+  - [Advanced Search](User-Guide-Search-Advanced)
+
+### Additional
+- **[Repository](User-Guide-Repository)** - Source code browsing
+
+---
+
+## Issue Workflow
 
 ```mermaid
 flowchart LR
-    A[New Issue Created] --> B[Assigned to Team Member]
-    B --> C[Work In Progress]
-    C --> D{Issue Resolved?}
-    D -->|Yes| E[Resolved/Closed]
+    A[New Issue] --> B[Assigned]
+    B --> C[In Progress]
+    C --> D{Resolved?}
+    D -->|Yes| E[Closed]
     D -->|No| C
     E --> F{Reopened?}
     F -->|Yes| B
     F -->|No| G[Done!]
 ```
 
-This is the typical lifecycle of an issue. Your team may have different statuses and rules.
-
-## Guide Contents
-
-### Getting Started
-- **[Core Concepts](User-Guide-Concepts)** - Deep dive into projects, issues, and how they connect
-
-### Working with Issues
-- **[Managing Issues](User-Guide-Issues)** - Create, view, update, and track issues
-- **[Advanced Issue Features](User-Guide-Issues-Advanced)** - Subtasks, relations, labels, bulk operations
-- **[Finding Issues](User-Guide-Issue-Filters)** - Filters, queries, and search
-
-### Project Features
-- **[Projects](User-Guide-Projects)** - Project overview and navigation
-- **[Roadmap & Versions](User-Guide-Roadmap)** - Planning releases and tracking progress
-- **[Time Tracking](User-Guide-Time-Tracking)** - Logging and reporting time spent
-- **[Wiki](User-Guide-Wiki)** - Creating and managing documentation
-- **[Gantt & Calendar](User-Guide-Gantt-Calendar)** - Visual planning tools
-
-### More Features
-- **[My Page & Account](User-Guide-My-Page)** - Personalization and settings
-- **[Search](User-Guide-Search)** - Finding information across Redmine
-- **[Forums](User-Guide-Forums)** - Team discussions
-- **[News & Documents](User-Guide-News)** - Project announcements and files
+---
 
 ## Tips for Success
 
-1. **Use descriptive titles** - A good issue subject tells you what it's about at a glance
+1. **Use descriptive titles** - A good issue subject tells you what it's about
 2. **Add context** - Include steps to reproduce bugs, acceptance criteria for features
 3. **Update status** - Keep issues up-to-date so your team knows what's happening
-4. **Watch important items** - Click "Watch" to get notifications on issues you care about
+4. **Watch important items** - Click "Watch" to get notifications
 5. **Use filters** - Don't scroll through hundreds of issues - filter to find what you need
-
-## Need Help?
-
-- **Search** - Use the search bar in the top right to find issues, wiki pages, and more
-- **Ask your team** - Check the project wiki or forums for team-specific guidance
-- **Check this guide** - Browse the sections above for detailed instructions
 
 ---
 
-*This guide covers Redmine's user features. For administrator tasks like user management and configuration, please contact your Redmine administrator.*
+*This guide covers user features. For administrator tasks, contact your Redmine administrator.*
