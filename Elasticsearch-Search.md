@@ -13,6 +13,10 @@ When enabled, Elasticsearch provides:
 - **Highlighted matches** - Search terms highlighted in results
 - **Transparent integration** - Uses existing search UI, no learning curve
 
+### Search Results
+
+![Elasticsearch Search Results](images/elasticsearch-search-results.png)
+
 ---
 
 ## Requirements
@@ -84,6 +88,22 @@ Currently, only attachment **filenames and descriptions** are indexed, not file 
 
 ---
 
+## Search Features
+
+### Filtered Search
+
+Filter results by content type using checkboxes:
+
+![Filtered Search](images/elasticsearch-filtered-search.png)
+
+### Project-Scoped Search
+
+Search within a specific project:
+
+![Project Search](images/elasticsearch-project-search.png)
+
+---
+
 ## Data Synchronization
 
 ### Automatic Sync
@@ -132,10 +152,20 @@ Elasticsearch search **respects all Redmine permissions**. Users only see conten
 
 ### How It Works
 
-1. **Search query** sent to Elasticsearch with permission filters
-2. **Coarse filtering** in ES (project membership, public/private)
-3. **Fine-grained filtering** in Ruby (private issues, role-based visibility)
-4. **Only authorized results** returned to user
+```mermaid
+flowchart TD
+    A[User Search Query] --> B[SearchController]
+    B --> C{ES Available?}
+    C -->|Yes| D[Elasticsearch Query]
+    C -->|No| E[Database Search]
+    D --> F[ES Permission Filter]
+    F --> G[Coarse Filtering in ES]
+    G --> H[Return Candidates]
+    H --> I[Fine-grained Ruby Filter]
+    I --> J[Authorized Results Only]
+    E --> J
+    J --> K[Display to User]
+```
 
 ### Permission Rules
 
@@ -189,26 +219,53 @@ If Elasticsearch is unavailable:
 ### config/elasticsearch.yml
 
 ```yaml
+# Elasticsearch Configuration for Redmine
+#
+# This file configures the connection to Elasticsearch for full-text search.
+# Elasticsearch search is optional - if disabled or unavailable, Redmine will
+# fall back to the standard database search.
+
 default: &default
-  hosts: localhost:9200        # ES server address
-  request_timeout: 30          # Request timeout in seconds
-  retry_on_failure: 3          # Retry failed requests
-  log: false                   # Enable request logging
+  hosts: localhost:9200
+  request_timeout: 30
+  retry_on_failure: 3
+  log: false
   highlight:
-    enabled: true              # Enable result highlighting
-    fragment_size: 150         # Highlight snippet size
-    number_of_fragments: 3     # Max snippets per result
+    enabled: true
+    fragment_size: 150
+    number_of_fragments: 3
 
 development:
   <<: *default
-  index_prefix: redmine_dev
-  log: true
+  index_prefix: redmine_development
+  log: false
+
+test:
+  <<: *default
+  index_prefix: redmine_test
+  # Disable ES in test environment by default
+  # Tests will use database search unless explicitly testing ES
+  hosts: null
 
 production:
   <<: *default
-  index_prefix: redmine_prod
-  hosts: <%= ENV['ELASTICSEARCH_URL'] || 'localhost:9200' %>
+  index_prefix: redmine_production
+  hosts: <%= ENV.fetch('ELASTICSEARCH_URL', 'localhost:9200') %>
+  log: false
 ```
+
+### Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `hosts` | `localhost:9200` | ES server address |
+| `index_prefix` | `redmine` | Index name prefix |
+| `request_timeout` | `30` | Request timeout in seconds |
+| `retry_on_failure` | `3` | Number of retries for failed requests |
+| `log` | `false` | Enable request logging |
+| `highlight.enabled` | `true` | Enable result highlighting |
+| `highlight.fragment_size` | `150` | Highlight snippet size in characters |
+| `highlight.number_of_fragments` | `3` | Max highlight snippets per result |
 
 ### Environment Variables
 
@@ -281,35 +338,62 @@ bundle exec rake redmine:elasticsearch:reindex_issues
 
 ## Architecture
 
+```mermaid
+flowchart TB
+    subgraph Redmine
+        subgraph Models
+            Issue
+            WikiPage
+            News
+            Message
+        end
+
+        subgraph "Indexing Layer"
+            Callbacks[after_commit callbacks]
+            Job[ElasticsearchIndexJob]
+            Indexer[Elasticsearch::Indexer]
+        end
+
+        subgraph "Search Layer"
+            Controller[SearchController]
+            Adapter[SearchAdapter]
+            Searcher[Elasticsearch::Searcher]
+            PermFilter[PermissionFilter]
+        end
+    end
+
+    subgraph "Elasticsearch Server"
+        ES[(Index)]
+    end
+
+    Models --> Callbacks
+    Callbacks --> Job
+    Job --> Indexer
+    Indexer --> ES
+
+    Controller --> Adapter
+    Adapter --> Searcher
+    Searcher --> PermFilter
+    PermFilter --> ES
+    ES --> Searcher
+    Searcher --> Controller
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                         Redmine                                  │
-│                                                                  │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐      │
-│  │    Model     │───▶│   Indexer    │───▶│ Elasticsearch │      │
-│  │   (Issue,    │    │   Service    │    │    Server     │      │
-│  │   Wiki, etc) │    │              │    │               │      │
-│  └──────────────┘    └──────────────┘    └───────────────┘      │
-│         │                                        │               │
-│         │ after_commit                           │               │
-│         ▼                                        │               │
-│  ┌──────────────┐                               │               │
-│  │  Background  │◀──────────────────────────────┘               │
-│  │    Jobs      │   async indexing                              │
-│  └──────────────┘                                               │
-│                                                                  │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐      │
-│  │   Search     │───▶│   Search     │───▶│ Elasticsearch │      │
-│  │  Controller  │    │   Service    │    │    Query      │      │
-│  │              │◀───│ + Permission │◀───│               │      │
-│  │              │    │   Filtering  │    │               │      │
-│  └──────────────┘    └──────────────┘    └───────────────┘      │
-└─────────────────────────────────────────────────────────────────┘
-```
+
+### Component Description
+
+| Component | Description |
+|-----------|-------------|
+| **Model Callbacks** | Trigger indexing on create/update/delete |
+| **ElasticsearchIndexJob** | Background job for async indexing |
+| **Elasticsearch::Indexer** | Handles index operations and document building |
+| **SearchController** | Entry point for search requests |
+| **SearchAdapter** | Adapts ES results to Redmine's search interface |
+| **Elasticsearch::Searcher** | Builds and executes ES queries |
+| **PermissionFilter** | Builds permission-aware ES filters |
 
 ---
 
 ## See Also
 
 - [User Guide - Search](User-Guide-Search) - How to use search
-- [REST API](REST-API) - Search API endpoint
+- [REST API](REST-API) - Search API endpoint (`GET /search.json?q=keyword`)
