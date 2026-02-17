@@ -69,6 +69,12 @@ Built-in label/tag system for issues with colored badges. Labels are project-sco
 - [Labels Feature Overview](Labels) - Feature documentation and usage guide
 - [Labels REST API Reference](Labels-REST-API) - Complete API documentation
 
+### Mermaid Diagrams
+
+Built-in support for rendering Mermaid.js diagrams in Markdown content. Write flowcharts, sequence diagrams, class diagrams, and more directly in issues, wiki pages, and comments.
+
+- [Mermaid Diagrams](Mermaid-Diagrams) - Syntax guide and examples
+
 ## Fork Information
 
 This repository is forked from the official Redmine project at commit `856a80eca` ("Add test for #43801.").
@@ -79,7 +85,8 @@ This repository is forked from the official Redmine project at commit `856a80eca
 2. **Journals REST API** - Added dedicated endpoints for comment management (GET/POST/PUT)
 3. **Wiki REST API** - Added history, rename, and protect endpoints with pagination support
 4. **Labels (Issue Tags)** - Built-in colored label system for issues with tag-input widget, filters, and REST API
-5. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
+5. **Mermaid Diagrams** - Built-in support for rendering Mermaid.js diagrams in Markdown content
+6. **Rails 8.1+ Compatibility** - Fixed deprecated timezone configuration for Rails compatibility
 
 ## Quick Links
 
