@@ -75,6 +75,14 @@ Built-in support for rendering Mermaid.js diagrams in Markdown content. Write fl
 
 - [Mermaid Diagrams](Mermaid-Diagrams) - Syntax guide and examples
 
+## Developer Guides
+
+### Plugin Development
+
+Comprehensive guide to developing Redmine plugins with a complete working example, edge cases, and best practices.
+
+- [Plugin Development Tutorial](Plugin-Tutorial) - Step-by-step tutorial with "Quick Notes" example plugin
+
 ## Fork Information
 
 This repository is forked from the official Redmine project at commit `856a80eca` ("Add test for #43801.").
