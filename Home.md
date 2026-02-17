@@ -23,8 +23,16 @@ Complete REST API reference with examples in curl, Node.js, and Python.
 ### Organization & Access
 - [Groups API](REST-API-Groups) - User group management (admin)
 - [Memberships API](REST-API-Memberships) - Project member role assignments
+- [Issue Categories API](REST-API-Issue-Categories) - Project issue categorization
+- [Issue Relations API](REST-API-Issue-Relations) - Link related issues
 - [Attachments API](REST-API-Attachments) - File upload and download
+- [Files API](REST-API-Files) - Project file management
 - [News API](REST-API-News) - Project announcements
+
+### Search & Utilities
+- [Search API](REST-API-Search) - Global content search
+- [Queries API](REST-API-Queries) - Saved issue filters
+- [My Account API](REST-API-My-Account) - Current user profile
 
 ### Reference Data (Read-only)
 - [Trackers API](REST-API-Trackers) - Issue types (Bug, Feature, etc.)
