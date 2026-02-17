@@ -90,6 +90,33 @@ Currently, only attachment **filenames and descriptions** are indexed, not file 
 
 ## Search Features
 
+### Advanced Search Link
+
+When Elasticsearch is enabled, an "Advanced Search" link appears on the standard search page:
+
+![Advanced Search Link](images/search-with-advanced-link.png)
+
+### Advanced Search Page
+
+The Advanced Search page provides more powerful search options:
+
+![Advanced Search Results](images/advanced-search-results.png)
+
+Features include:
+
+- **Search field selection** - Search all fields, titles only, or content only
+- **Content type filtering** - Filter by issues, wiki pages, news, messages, documents, changesets, projects
+- **Date range filtering** - Search within a specific date range
+- **Sort options** - Sort by relevance, date (newest/oldest), or last updated
+- **Project filtering** - Search within specific projects
+- **Faceted results** - Sidebar shows result counts by type and project
+
+### Search Options Panel
+
+Expand "Search Options" to access all filtering capabilities:
+
+![Advanced Search Options](images/advanced-search-options.png)
+
 ### Filtered Search
 
 Filter results by content type using checkboxes:
@@ -195,7 +222,6 @@ flowchart TD
 | **Attachment content** | File contents (PDF, Word) not searchable |
 | **Custom field filtering** | Can search custom field values, but not filter by them |
 | **Saved queries** | ES search doesn't integrate with saved issue queries |
-| **Advanced syntax** | No support for field-specific search like `subject:bug` |
 
 ### Performance Considerations
 
