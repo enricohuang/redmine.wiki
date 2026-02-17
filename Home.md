@@ -11,6 +11,7 @@ Complete REST API reference with examples in curl, Node.js, and Python.
 - [Error Handling](REST-API-Errors) - HTTP status codes and troubleshooting
 - [Pagination](REST-API-Pagination) - Navigating large result sets
 - [Issues API](REST-API-Issues) - Create, read, update, delete issues (most used API)
+- [Projects API](REST-API-Projects) - Project management and lifecycle
 
 ## Features
 
