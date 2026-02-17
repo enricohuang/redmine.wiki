@@ -2,6 +2,16 @@
 
 This is a fork of [Redmine](https://github.com/redmine/redmine) with additional features and improvements.
 
+## REST API Documentation
+
+Complete REST API reference with examples in curl, Node.js, and Python.
+
+- **[REST API](REST-API)** - Main documentation with quick start and resource overview
+- [Authentication](REST-API-Authentication) - API keys, Basic Auth, user impersonation
+- [Error Handling](REST-API-Errors) - HTTP status codes and troubleshooting
+- [Pagination](REST-API-Pagination) - Navigating large result sets
+- [Issues API](REST-API-Issues) - Create, read, update, delete issues (most used API)
+
 ## Features
 
 ### Webhooks REST API
