@@ -108,6 +108,7 @@ These APIs are available in this Redmine fork:
 | **Webhooks** | Event notifications to external systems | [Webhooks API](Webhooks-REST-API) |
 | **Journals** | Issue comments (direct access) | [Journals API](Journals-REST-API) |
 | **Labels** | Issue tags/labels | [Labels API](Labels-REST-API) |
+| **Attachment Fulltext** | External indexer for file content search | [Fulltext Indexing API](Attachment-Fulltext-Indexing-API) |
 
 ---
 
@@ -166,6 +167,14 @@ GET    /labels/:id.json          Get label
 POST   /projects/:id/labels.json Create label
 PUT    /labels/:id.json          Update label
 DELETE /labels/:id.json          Delete label
+```
+
+### Attachment Fulltext (Fork)
+```
+GET    /attachments/fulltext.json           List attachments for indexing
+GET    /attachments/:id/fulltext.json       Get fulltext status
+PATCH  /attachments/:id/fulltext.json       Update fulltext content
+POST   /attachments/fulltext/batch.json     Batch update
 ```
 
 ---
