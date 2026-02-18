@@ -521,9 +521,39 @@ Invalid parameters.
 
 ## Search Integration
 
-Once attachments are indexed:
+Once attachments are indexed, the fulltext content becomes searchable through Redmine's search functionality.
 
-1. **Standard Search** - Fulltext content is searched when using Redmine's search
-2. **Elasticsearch** - If enabled, fulltext content is included in the Elasticsearch index for faster searching
+### Search API
 
-Users don't need to do anything special - searches automatically include attachment content.
+To search attachment content via the API, use the `attachments` parameter:
+
+```bash
+# Search including attachment content
+curl -H "X-Redmine-API-Key: YOUR_KEY" \
+  "https://redmine.example.com/search.json?q=search+term&attachments=1"
+```
+
+| Parameter | Value | Description |
+|-----------|-------|-------------|
+| attachments | `0` | Don't search attachment content (default) |
+| attachments | `1` | Search attachment filenames, descriptions, AND fulltext content |
+| attachments | `only` | Only search attachments (use with `titles_only=1`) |
+
+### Example: Find issues by PDF content
+
+```bash
+# Find issues with attachments containing "quarterly report"
+curl -H "X-Redmine-API-Key: YOUR_KEY" \
+  "https://redmine.example.com/search.json?q=quarterly+report&attachments=1&issues=1"
+```
+
+### Search Backends
+
+| Backend | Behavior |
+|---------|----------|
+| **Database** | Respects the `attachments` parameter. Set `attachments=1` to include fulltext content in search. |
+| **Elasticsearch** | Always includes fulltext content in search results for better relevance. |
+
+### Web UI
+
+In the Redmine web interface, users can check the "Attachments" checkbox in the search form to include attachment content (filenames, descriptions, and fulltext) in their search.
