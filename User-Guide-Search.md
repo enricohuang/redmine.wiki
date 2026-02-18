@@ -18,11 +18,23 @@ The search box is in the top-right corner of every page.
 
 ![Search Results](images/search-with-options.png)
 
-Results show:
-- Content type icon
-- Title with highlighted matches
-- Preview snippet
-- Date and project
+The redesigned search results use a modern card-based layout:
+
+### Result Cards
+Each result is displayed as a card showing:
+- **Type badge** - Color-coded label (Issue/Bug/Feature, Wiki, Project, etc.)
+- **Status pill** - For issues: New (green), In Progress (blue), Closed (gray)
+- **Title** - With highlighted search term matches
+- **Preview snippet** - Content excerpt with highlights
+- **Metadata** - Project, author, assignee, attachment count
+- **Relative time** - "about 2 hours ago", "1 day ago"
+
+### Sidebar Filters
+The left sidebar provides filtering options:
+- **Filter by Type** - Click to show only Issues, Wiki pages, Projects, etc.
+- **Options** - All words, Titles only, Open issues only
+- **Files** - Attachment search settings
+- **Advanced Search** - Link to Elasticsearch-powered search (if enabled)
 
 ---
 

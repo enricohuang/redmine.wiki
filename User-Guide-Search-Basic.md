@@ -68,23 +68,31 @@ Use minus to exclude:
 
 ### Result Types
 
-| Type | What's Searched |
-|------|-----------------||
-| **Issues** | Subject, description, comments |
-| **News** | Title and content |
-| **Documents** | Title and content |
-| **Wiki** | Page title and content |
-| **Changesets** | Commit messages |
-| **Messages** | Forum posts |
+| Type | Badge Color | What's Searched |
+|------|-------------|-----------------|
+| **Issues** | Blue (Bug: Red, Feature: Green) | Subject, description, comments |
+| **News** | Purple | Title and content |
+| **Documents** | Teal | Title and content |
+| **Wiki** | Orange | Page title and content |
+| **Changesets** | Gray | Commit messages |
+| **Messages** | Pink | Forum posts |
+| **Projects** | Amber | Name and description |
 
-### Result Display
+### Result Cards
 
-Each result shows:
-- Content type icon
-- Title/subject
-- Snippet with matched text highlighted
-- Project name
-- Date
+Each result is displayed as a card showing:
+- **Type badge** - Color-coded label identifying the content type
+- **Status pill** - For issues: New, In Progress, Closed with color coding
+- **Title** - Clickable link with highlighted matches
+- **Snippet** - Content preview with search terms highlighted in yellow
+- **Metadata footer** - Project link, author, assignee, attachment count, relative time
+
+### Sidebar Filters
+
+Use the sidebar to refine your search:
+- **Filter by Type** - Click a type to show only those results
+- **Options** - All words, Search titles only, Open issues only
+- **Files** - Search attachment content (if enabled)
 
 ---
 

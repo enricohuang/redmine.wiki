@@ -156,11 +156,26 @@ Click "Search Options" to expand all filtering capabilities:
 | **Include closed issues** | Include or exclude closed issues |
 | **Projects** | Multi-select to search specific projects (hold Ctrl to select multiple) |
 
-### Faceted Results
+### Modern Card-Based Results
 
-The sidebar shows result counts by type and project, allowing quick filtering:
+Results are displayed as cards with rich metadata:
 
 ![Advanced Search Results](images/advanced-search-results.png)
+
+Each card includes:
+- **Type badge** - Color-coded (PROJECT, FEATURE, WIKI PAGE, etc.)
+- **Status pill** - For issues: New (green), In Progress (blue), Closed (gray)
+- **Highlighted title** - Search terms shown in yellow
+- **Content snippet** - Preview with highlighted matches
+- **Metadata** - Project, author, assignee, relative time
+- **Relevance score** - Numeric score showing match quality
+
+### Faceted Sidebar
+
+The sidebar provides powerful filtering:
+- **Content types** - Filter by Project, Wiki page, Issue, etc. with counts
+- **Projects** - Filter by specific projects with result counts
+- **Link to standard search** - Switch back to basic search
 
 Click any facet to filter results to just that type or project.
 
