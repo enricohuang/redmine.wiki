@@ -303,25 +303,31 @@ curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
 
 ### Response
 
+The version array is nested under the `wiki_page` key, and each entry uses
+`version_number` (not `version`).
+
 ```json
 {
-  "versions": [
-    {
-      "version": 5,
-      "author": {"id": 3, "name": "Admin User"},
-      "comments": "Updated introduction",
-      "updated_on": "2026-02-15T00:00:00Z"
-    },
-    {
-      "version": 4,
-      "author": {"id": 5, "name": "John Smith"},
-      "comments": "Fixed typos",
-      "updated_on": "2026-02-10T00:00:00Z"
-    }
-  ],
-  "total_count": 5,
-  "offset": 0,
-  "limit": 25
+  "wiki_page": {
+    "title": "Home",
+    "versions": [
+      {
+        "version_number": 5,
+        "author": {"id": 3, "name": "Admin User"},
+        "comments": "Updated introduction",
+        "updated_on": "2026-02-15T00:00:00Z"
+      },
+      {
+        "version_number": 4,
+        "author": {"id": 5, "name": "John Smith"},
+        "comments": "Fixed typos",
+        "updated_on": "2026-02-10T00:00:00Z"
+      }
+    ],
+    "total_count": 5,
+    "offset": 0,
+    "limit": 25
+  }
 }
 ```
 
@@ -364,7 +370,23 @@ curl -X POST \
 
 ### Response
 
-**204 No Content**
+**200 OK** with the renamed page (same shape as `GET .../wiki/:title.json`):
+
+```json
+{
+  "wiki_page": {
+    "title": "Getting_Started_Guide",
+    "text": "...",
+    "version": 5,
+    "author": {"id": 3, "name": "Admin User"},
+    "comments": null,
+    "protected": false,
+    "project": {"id": 1, "name": "My Project"},
+    "created_on": "2026-02-01T00:00:00Z",
+    "updated_on": "2026-02-15T00:00:00Z"
+  }
+}
+```
 
 ---
 
@@ -378,13 +400,18 @@ Protects or unprotects a wiki page.
 
 ### Request Body
 
+The `protected` flag is **top-level**, not nested under `wiki_page`. Send `"1"`
+to protect, `"0"` to unprotect:
+
 ```json
 {
-  "wiki_page": {
-    "protected": true
-  }
+  "protected": "1"
 }
 ```
+
+> **Important:** Sending `{"wiki_page": {"protected": ...}}` does **not** work —
+> the controller reads `params[:protected]` directly. Nesting will produce an
+> HTTP 500 because the column is non-nullable.
 
 ### Examples
 
@@ -393,13 +420,27 @@ Protects or unprotects a wiki page.
 curl -X POST \
   -H "X-Redmine-API-Key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"wiki_page": {"protected": true}}' \
+  -d '{"protected": "1"}' \
   "https://redmine.example.com/projects/myproject/wiki/Home/protect.json"
 ```
 
 ### Response
 
-**204 No Content**
+**200 OK** with the page in its new state (same shape as `GET`):
+
+```json
+{
+  "wiki_page": {
+    "title": "Home",
+    "text": "...",
+    "version": 5,
+    "protected": true,
+    "project": {"id": 1, "name": "My Project"},
+    "created_on": "2026-02-01T00:00:00Z",
+    "updated_on": "2026-02-15T00:00:00Z"
+  }
+}
+```
 
 ---
 

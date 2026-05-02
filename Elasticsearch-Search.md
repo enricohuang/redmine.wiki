@@ -88,6 +88,75 @@ Currently, only attachment **filenames and descriptions** are indexed, not file 
 
 ---
 
+## REST API
+
+The fork exposes the Elasticsearch backend as a JSON endpoint at
+`/elasticsearch_search.json`. This lets external tools (CI, scripts, AI
+agents) issue ES-flavored searches without scraping the HTML page.
+
+### Request
+
+`GET /elasticsearch_search.json`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `q` | string | Search query (required) |
+| `project_id` | int / identifier | Restrict to one project |
+| `types[]` | string (repeatable) | Restrict to types: `issue`, `wiki_page`, `news`, `message`, `changeset`, `document`, `project`. Omit to search all. |
+| `search_in` | string | `all` (default), `title`, or `content` |
+| `from_date` / `to_date` | YYYY-MM-DD | Date range filter |
+| `sort_by` | string | `relevance` (default), `date`, `updated_on` |
+| `include_closed` | `1` / `0` | Include closed issues (default `0`) |
+| `limit` | int | Page size (default 25) |
+| `page` | int | 1-indexed page |
+
+### Response
+
+```json
+{
+  "query": "login crash",
+  "total_count": 42,
+  "results": [
+    {
+      "type": "issue",
+      "id": 1234,
+      "title": "Login crash on iOS",
+      "highlight": "...login <mark>crash</mark> after upgrade...",
+      "score": 4.21,
+      "project": {"id": 1, "name": "Mobile"},
+      "url": "https://redmine.example.com/issues/1234",
+      "created_on": "2026-02-01T00:00:00Z",
+      "updated_on": "2026-02-15T00:00:00Z"
+    }
+  ],
+  "aggregations": {
+    "by_type": [{"key": "issue", "doc_count": 30}, ...],
+    "by_project": [{"key": "Mobile", "doc_count": 25}, ...],
+    "by_date": [{"key": "2026-02", "doc_count": 12}, ...]
+  }
+}
+```
+
+`<mark>...</mark>` tags wrap the matched substrings in `highlight`.
+
+### Errors
+
+| Status | Cause |
+|---|---|
+| 401 / 403 | API key missing or insufficient permission |
+| 503 | Elasticsearch is configured but unreachable; falls back to DB search in the HTML view, but the JSON endpoint surfaces the failure |
+
+### Example
+
+```bash
+curl -H "X-Redmine-API-Key: $KEY" \
+  "https://redmine.example.com/elasticsearch_search.json?q=login+crash&project_id=mobile&types[]=issue"
+```
+
+The [redmine-cli](https://github.com/enricohuang/redmine/tree/master/clients/redmine-cli) wraps this as `redmine elasticsearch search` and `redmine elasticsearch stats`.
+
+---
+
 ## Search Features
 
 ### Advanced Search Link
