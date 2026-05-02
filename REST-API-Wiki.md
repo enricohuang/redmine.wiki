@@ -127,6 +127,10 @@ Returns a wiki page with its content.
 | include | string | Include: attachments |
 | version | integer | Get specific version |
 
+A specific version can also be requested via the path-style URL
+`GET /projects/:project_id/wiki/:title/:version.json`. Both forms are
+equivalent and require the `view_wiki_edits` permission.
+
 ### Examples
 
 **curl**
@@ -135,9 +139,13 @@ Returns a wiki page with its content.
 curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
   "https://redmine.example.com/projects/myproject/wiki/Home.json"
 
-# Specific version
+# Specific version (query-param form)
 curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
   "https://redmine.example.com/projects/myproject/wiki/Home.json?version=3"
+
+# Specific version (path form, equivalent)
+curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Home/3.json"
 
 # With attachments
 curl -H "X-Redmine-API-Key: YOUR_API_KEY" \
@@ -210,8 +218,9 @@ Creates a new page or updates an existing one.
 |-------|------|-------------|
 | text | string | Page content (required) |
 | comments | string | Edit comment |
-| parent_title | string | Parent page title |
-| version | integer | Expected version (optimistic locking) |
+| parent_title | string | Parent page title (sets hierarchy — see below) |
+| version | integer | Expected current version. Mismatch returns `409 Conflict` (optimistic locking) |
+| uploads | array | Attachment tokens to attach in the same call (see Attachments below) |
 
 ### Examples
 
@@ -258,7 +267,12 @@ requests.put(
 
 ### Response
 
-**201 Created** (new page) or **200 OK** (update)
+| Status | When |
+|---|---|
+| 201 Created | New page |
+| 204 No Content | Existing page updated |
+| 409 Conflict | `version` mismatch (someone else saved a newer version) |
+| 422 Unprocessable Entity | Validation error (e.g. blank text) |
 
 ---
 
@@ -270,13 +284,31 @@ Deletes a wiki page.
 
 `DELETE /projects/:project_id/wiki/:title.json`
 
+### Query Parameters
+
+| Parameter | Type | Description |
+|---|---|---|
+| todo | string | How to handle child pages: `nullify` (default — orphan them), `destroy` (recursive delete), `reassign` (move to `reassign_to_id`) |
+| reassign_to_id | integer | Parent page ID; required when `todo=reassign` |
+
 ### Examples
 
 **curl**
 ```bash
+# Default — orphan any children
 curl -X DELETE \
   -H "X-Redmine-API-Key: YOUR_API_KEY" \
   "https://redmine.example.com/projects/myproject/wiki/Old_Page.json"
+
+# Recursive delete (children also removed)
+curl -X DELETE \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Old_Page.json?todo=destroy"
+
+# Reparent children to another page
+curl -X DELETE \
+  -H "X-Redmine-API-Key: YOUR_API_KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Old_Page.json?todo=reassign&reassign_to_id=42"
 ```
 
 ### Response
@@ -440,6 +472,92 @@ curl -X POST \
     "updated_on": "2026-02-15T00:00:00Z"
   }
 }
+```
+
+---
+
+## Optimistic Locking
+
+To prevent silent overwrites when several clients edit the same page, pass the
+`version` you read in the update request. If the page has moved past that
+version on the server, the API returns `409 Conflict` and your edit is
+rejected.
+
+```bash
+# 1. read the page; capture its current version
+VER=$(curl -sH "X-Redmine-API-Key: $KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/Home.json" \
+  | jq -r '.wiki_page.version')
+
+# 2. write back with that version
+curl -X PUT \
+  -H "X-Redmine-API-Key: $KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"wiki_page\":{\"text\":\"updated\",\"version\":$VER}}" \
+  "https://redmine.example.com/projects/myproject/wiki/Home.json"
+# → 204 No Content on success, 409 Conflict if someone else got there first
+```
+
+---
+
+## Page Hierarchy
+
+Wiki pages can form a tree. Set `parent_title` on create or update to slot a
+page under another:
+
+```bash
+# Create Child_Page under Parent_Page
+curl -X PUT \
+  -H "X-Redmine-API-Key: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "wiki_page": {
+      "text": "Child page content",
+      "parent_title": "Parent_Page"
+    }
+  }' \
+  "https://redmine.example.com/projects/myproject/wiki/Child_Page.json"
+```
+
+When deleting a parent page, choose how to handle its children with the
+`todo` query param on `DELETE` (see Delete Wiki Page above).
+
+---
+
+## Attachments
+
+### Include attachments in a fetch
+
+```bash
+curl -H "X-Redmine-API-Key: $KEY" \
+  "https://redmine.example.com/projects/myproject/wiki/My_Page.json?include=attachments"
+```
+
+### Upload attachments with a page (two-step)
+
+Redmine attachments are uploaded separately and then attached by token. To
+attach a file to a wiki page in one round-trip-ish flow:
+
+```bash
+# Step 1 — upload the bytes; capture the returned token
+TOKEN=$(curl -sX POST \
+  -H "X-Redmine-API-Key: $KEY" \
+  -H "Content-Type: application/octet-stream" \
+  --data-binary @myfile.pdf \
+  "https://redmine.example.com/uploads.json?filename=myfile.pdf" \
+  | jq -r '.upload.token')
+
+# Step 2 — create/update the page, referencing the token
+curl -X PUT \
+  -H "X-Redmine-API-Key: $KEY" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"wiki_page\": {
+      \"text\": \"Page with attachment\",
+      \"uploads\": [{\"token\": \"$TOKEN\", \"filename\": \"myfile.pdf\"}]
+    }
+  }" \
+  "https://redmine.example.com/projects/myproject/wiki/My_Page.json"
 ```
 
 ---

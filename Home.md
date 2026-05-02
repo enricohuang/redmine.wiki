@@ -53,7 +53,7 @@ Documentation for features added in this fork.
 - **[Mermaid Diagrams](Mermaid-Diagrams)** - Flowcharts and diagrams in wiki/issues
 - **[Webhooks](Webhooks-REST-API)** - Webhook management ([Use Cases](Webhooks-Use-Cases))
 - **[Journals API](Journals-REST-API)** - Direct comment management
-- **[Wiki API](Wiki-REST-API)** - Enhanced wiki endpoints
+- **[Wiki API](REST-API-Wiki)** - Wiki endpoints (incl. fork-only history/rename/protect)
 
 ---
 
